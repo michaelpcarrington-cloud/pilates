@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Bloom Method · Pilates Board Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush:#f6d4d8;
+    --rose:#e8a0aa;
+    --deep-rose:#c9697a;
+    --plum:#8a4a5e;
+    --cream:#fdf6f3;
+    --cream-2:#fbeee9;
+    --sage:#b7c4a8;
+    --gold:#d9a566;
+    --ink:#5a3a42;
+    --ink-soft:#9a7178;
+    --white:#ffffff;
+    --shadow:rgba(160,90,105,.18);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Nunito',sans-serif;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(246,212,216,.55), transparent 38%),
+      radial-gradient(circle at 88% 22%, rgba(183,196,168,.30), transparent 40%),
+      radial-gradient(circle at 50% 100%, rgba(232,160,170,.30), transparent 50%),
+      var(--cream);
+    color:var(--ink);
+    line-height:1.55;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+
+  /* ---------- decorative grain ---------- */
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+  }
+  .wrap{position:relative;z-index:2;max-width:680px;margin:0 auto;padding:0 18px 120px}
+
+  /* ---------- hero ---------- */
+  header.hero{
+    text-align:center;padding:54px 10px 30px;position:relative;
+  }
+  .petal{position:absolute;font-size:26px;opacity:.55;animation:float 7s ease-in-out infinite}
+  .petal:nth-child(1){top:30px;left:8%;animation-delay:0s}
+  .petal:nth-child(2){top:70px;right:10%;animation-delay:1.4s;font-size:20px}
+  .petal:nth-child(3){top:150px;left:14%;animation-delay:2.8s;font-size:16px}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(12deg)}}
+
+  .kicker{
+    font-family:'Nunito';font-weight:700;letter-spacing:.32em;text-transform:uppercase;
+    font-size:11px;color:var(--deep-rose);margin-bottom:14px;
+  }
+  h1{
+    font-family:'Fraunces',serif;font-weight:400;font-size:clamp(38px,11vw,62px);
+    line-height:.98;color:var(--plum);letter-spacing:-.01em;
+  }
+  h1 em{font-style:italic;color:var(--deep-rose)}
+  .sub{
+    font-size:15px;color:var(--ink-soft);max-width:380px;margin:18px auto 0;font-weight:500;
+  }
+  .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .badge{
+    background:var(--white);border:1px solid var(--blush);border-radius:30px;
+    padding:7px 15px;font-size:12px;font-weight:700;color:var(--plum);
+    box-shadow:0 4px 14px var(--shadow);display:flex;align-items:center;gap:6px;
+  }
+
+  /* ---------- progress ring ---------- */
+  .progress-card{
+    background:linear-gradient(135deg,#fff,var(--cream-2));
+    border:1px solid var(--blush);border-radius:28px;
+    padding:24px;margin:14px 0 34px;display:flex;align-items:center;gap:22px;
+    box-shadow:0 14px 40px var(--shadow);
+  }
+  .ring-wrap{position:relative;width:96px;height:96px;flex-shrink:0}
+  .ring-wrap svg{transform:rotate(-90deg)}
+  .ring-num{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  }
+  .ring-num b{font-family:'Fraunces';font-size:26px;color:var(--deep-rose);line-height:1}
+  .ring-num span{font-size:9px;font-weight:700;letter-spacing:.1em;color:var(--ink-soft);text-transform:uppercase}
+  .progress-text h3{font-family:'Fraunces';font-weight:500;font-size:20px;color:var(--plum);margin-bottom:4px}
+  .progress-text p{font-size:13px;color:var(--ink-soft);font-weight:500}
+  .reset{margin-top:8px;background:none;border:none;color:var(--deep-rose);font-size:11px;font-weight:700;cursor:pointer;text-decoration:underline;padding:0}
+
+  /* ---------- intro note ---------- */
+  .note{
+    background:var(--white);border-left:4px solid var(--sage);border-radius:0 18px 18px 0;
+    padding:16px 18px;font-size:13.5px;color:var(--ink);margin-bottom:30px;font-weight:500;
+    box-shadow:0 6px 20px rgba(160,90,105,.08);
+  }
+  .note b{color:var(--plum)}
+
+  /* ---------- phase tabs ---------- */
+  .phase-nav{
+    display:flex;gap:8px;overflow-x:auto;padding:4px 2px 14px;margin-bottom:8px;
+    scrollbar-width:none;
+  }
+  .phase-nav::-webkit-scrollbar{display:none}
+  .phase-tab{
+    flex-shrink:0;background:var(--white);border:1.5px solid var(--blush);
+    border-radius:18px;padding:11px 16px;cursor:pointer;transition:.25s;text-align:left;
+    min-width:130px;box-shadow:0 4px 12px var(--shadow);
+  }
+  .phase-tab .pt-months{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--rose);text-transform:uppercase}
+  .phase-tab .pt-name{font-family:'Fraunces';font-size:16px;color:var(--plum);margin-top:2px}
+  .phase-tab.active{background:linear-gradient(135deg,var(--deep-rose),var(--rose));border-color:var(--deep-rose);transform:translateY(-2px)}
+  .phase-tab.active .pt-months{color:rgba(255,255,255,.85)}
+  .phase-tab.active .pt-name{color:#fff}
+
+  /* ---------- phase panel ---------- */
+  .phase-panel{display:none;animation:fade .4s ease}
+  .phase-panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  .phase-head{
+    text-align:center;padding:18px 14px 8px;
+  }
+  .phase-head .ph-emoji{font-size:30px}
+  .phase-head h2{font-family:'Fraunces';font-weight:400;font-size:30px;color:var(--plum);margin-top:4px}
+  .phase-head .ph-tag{font-size:13px;color:var(--deep-rose);font-weight:700;margin-top:2px}
+  .phase-head p{font-size:13.5px;color:var(--ink-soft);max-width:420px;margin:10px auto 0;font-weight:500}
+
+  .meta-strip{
+    display:flex;justify-content:center;gap:18px;margin:18px 0 26px;flex-wrap:wrap;
+  }
+  .meta{display:flex;flex-direction:column;align-items:center;gap:2px}
+  .meta b{font-family:'Fraunces';font-size:22px;color:var(--deep-rose)}
+  .meta span{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--ink-soft);text-transform:uppercase}
+
+  /* ---------- exercise card ---------- */
+  .ex{
+    background:var(--white);border:1px solid var(--cream-2);border-radius:22px;
+    margin-bottom:14px;overflow:hidden;box-shadow:0 8px 26px rgba(160,90,105,.10);
+    transition:.3s;
+  }
+  .ex.done{border-color:var(--sage);background:linear-gradient(135deg,#fff,#f3f6ee)}
+  .ex-head{display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer}
+  .ex-check{
+    width:30px;height:30px;border-radius:50%;border:2px solid var(--blush);flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;font-size:15px;transition:.25s;color:transparent;
+  }
+  .ex.done .ex-check{background:var(--sage);border-color:var(--sage);color:#fff}
+  .ex-thumb{
+    width:54px;height:54px;border-radius:14px;flex-shrink:0;
+    background:linear-gradient(135deg,var(--blush),var(--cream-2));
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .ex-thumb svg{width:100%;height:100%}
+  .ex-title{flex:1;min-width:0}
+  .ex-title .et-name{font-family:'Fraunces';font-size:17px;color:var(--plum);line-height:1.15}
+  .ex-title .et-meta{font-size:11.5px;color:var(--deep-rose);font-weight:700;margin-top:3px}
+  .ex-arrow{color:var(--rose);font-size:13px;transition:.3s;flex-shrink:0}
+  .ex.open .ex-arrow{transform:rotate(180deg)}
+
+  .ex-body{max-height:0;overflow:hidden;transition:max-height .45s ease}
+  .ex.open .ex-body{max-height:720px}
+  .ex-inner{padding:0 16px 18px;border-top:1px dashed var(--blush);margin-top:2px}
+  .ex-illus{
+    width:100%;height:170px;border-radius:16px;margin:14px 0;
+    background:linear-gradient(135deg,var(--cream-2),#fff);
+    display:flex;align-items:center;justify-content:center;border:1px solid var(--blush);
+  }
+  .ex-illus svg{height:150px}
+  .ex-section-label{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);margin:14px 0 6px}
+  .ex-setup{
+    background:linear-gradient(135deg,var(--cream-2),#fff);border:1px solid var(--blush);
+    border-radius:14px;padding:12px 14px;font-size:13px;font-weight:600;color:var(--ink);
+    display:flex;gap:10px;align-items:flex-start;line-height:1.45;
+  }
+  .ex-setup b{color:var(--deep-rose);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+  .es-icon{font-size:17px;flex-shrink:0}
+  .ex-steps{list-style:none;counter-reset:s}
+  .ex-steps li{
+    position:relative;padding:6px 0 6px 30px;font-size:13.5px;font-weight:500;counter-increment:s;color:var(--ink);
+  }
+  .ex-steps li::before{
+    content:counter(s);position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;
+    background:var(--blush);color:var(--deep-rose);font-size:11px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .ex-cue{
+    background:var(--cream-2);border-radius:12px;padding:10px 14px;font-size:12.5px;
+    color:var(--plum);font-weight:600;margin-top:12px;display:flex;gap:8px;align-items:flex-start;
+  }
+  .ex-cue span:first-child{font-size:15px}
+
+  /* ---------- workout flow / timer ---------- */
+  .flow-banner{
+    background:linear-gradient(135deg,var(--plum),var(--deep-rose));border-radius:22px;
+    padding:20px;margin:8px 0 24px;color:#fff;text-align:center;box-shadow:0 12px 34px var(--shadow);
+  }
+  .flow-banner h3{font-family:'Fraunces';font-weight:500;font-size:21px;margin-bottom:4px}
+  .flow-banner p{font-size:12.5px;opacity:.9;font-weight:500}
+  .flow-btn{
+    margin-top:14px;background:#fff;color:var(--deep-rose);border:none;border-radius:16px;
+    padding:13px 26px;font-family:'Nunito';font-size:14px;font-weight:800;cursor:pointer;
+    box-shadow:0 6px 18px rgba(0,0,0,.15);transition:.2s;
+  }
+  .flow-btn:active{transform:scale(.96)}
+
+  /* timer overlay */
+  .timer-overlay{
+    position:fixed;inset:0;z-index:50;background:rgba(90,58,66,.55);backdrop-filter:blur(6px);
+    display:none;align-items:center;justify-content:center;padding:24px;
+  }
+  .timer-overlay.show{display:flex;animation:fade .3s}
+  .timer-card{
+    background:var(--cream);border-radius:30px;padding:30px 26px;max-width:380px;width:100%;
+    text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.3);position:relative;
+  }
+  .timer-stage{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--deep-rose)}
+  .timer-ex-name{font-family:'Fraunces';font-size:27px;color:var(--plum);margin:8px 0 4px;line-height:1.05}
+  .timer-illus{height:150px;margin:10px auto 6px;display:flex;align-items:center;justify-content:center}
+  .timer-illus svg{height:140px}
+  .timer-setup{
+    background:var(--cream-2);border-radius:12px;padding:10px 14px;margin:4px auto 2px;
+    font-size:12.5px;font-weight:600;color:var(--plum);max-width:320px;line-height:1.4;
+  }
+  .timer-setup b{color:var(--deep-rose)}
+  .ts-icon{font-size:14px}
+  .timer-count{font-family:'Fraunces';font-size:64px;color:var(--deep-rose);line-height:1;margin:6px 0}
+  .timer-count.rest{color:var(--sage)}
+  .timer-cue{font-size:13px;color:var(--ink-soft);font-weight:600;min-height:38px;padding:0 10px}
+  .timer-controls{display:flex;gap:10px;justify-content:center;margin-top:18px}
+  .tc-btn{
+    border:none;border-radius:14px;padding:12px 20px;font-family:'Nunito';font-weight:800;font-size:13px;cursor:pointer;transition:.2s;
+  }
+  .tc-btn:active{transform:scale(.95)}
+  .tc-primary{background:var(--deep-rose);color:#fff;flex:1}
+  .tc-ghost{background:var(--white);color:var(--plum);border:1.5px solid var(--blush)}
+  .timer-progress{display:flex;gap:4px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+  .tp-dot{width:7px;height:7px;border-radius:50%;background:var(--blush)}
+  .tp-dot.active{background:var(--deep-rose);transform:scale(1.3)}
+  .tp-dot.done{background:var(--sage)}
+  .timer-close{position:absolute;top:14px;right:18px;background:none;border:none;font-size:22px;color:var(--ink-soft);cursor:pointer}
+
+  /* ---------- weekly rhythm ---------- */
+  .rhythm{
+    background:var(--white);border-radius:22px;padding:20px;margin:30px 0;
+    box-shadow:0 8px 26px rgba(160,90,105,.10);border:1px solid var(--cream-2);
+  }
+  .rhythm h3{font-family:'Fraunces';font-weight:500;font-size:20px;color:var(--plum);margin-bottom:14px;text-align:center}
+  .week-row{display:flex;gap:6px;justify-content:space-between}
+  .day{flex:1;text-align:center}
+  .day .d-name{font-size:10px;font-weight:800;color:var(--ink-soft);text-transform:uppercase;margin-bottom:6px}
+  .day .d-dot{
+    width:100%;aspect-ratio:1;max-width:42px;margin:0 auto;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;font-size:16px;
+  }
+  .d-work{background:linear-gradient(135deg,var(--deep-rose),var(--rose));color:#fff}
+  .d-rest{background:var(--cream-2);color:var(--sage)}
+
+  /* ---------- footer ---------- */
+  footer{text-align:center;padding:40px 20px 0;color:var(--ink-soft)}
+  footer .f-flower{font-size:28px;margin-bottom:10px}
+  footer p{font-size:12.5px;font-weight:600;max-width:360px;margin:0 auto}
+  footer .quote{font-family:'Fraunces';font-style:italic;font-size:17px;color:var(--plum);margin-bottom:14px}
+
+  /* tip toast */
+  .toast{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);
+    background:var(--plum);color:#fff;padding:12px 22px;border-radius:30px;font-size:13px;font-weight:700;
+    box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:60;transition:transform .4s cubic-bezier(.2,.9,.3,1.3);
+  }
+  .toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="petal">🌸</span><span class="petal">🌷</span><span class="petal">🌸</span>
+    <div class="kicker">A Gentle 12-Month Journey</div>
+    <h1>The Bloom<br><em>Method</em></h1>
+    <p class="sub">Twenty minutes. A folding Pilates board. A stronger, calmer, more capable you — one little session at a time.</p>
+    <div class="badges">
+      <span class="badge">🕐 20 min sessions</span>
+      <span class="badge">📅 3× a week</span>
+      <span class="badge">🌱 Beginner friendly</span>
+    </div>
+  </header>
+
+  <!-- progress -->
+  <div class="progress-card">
+    <div class="ring-wrap">
+      <svg width="96" height="96">
+        <circle cx="48" cy="48" r="40" fill="none" stroke="#f6d4d8" stroke-width="9"/>
+        <circle id="ring" cx="48" cy="48" r="40" fill="none" stroke="#c9697a" stroke-width="9"
+          stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+      </svg>
+      <div class="ring-num"><b id="ringPct">0%</b><span>this phase</span></div>
+    </div>
+    <div class="progress-text">
+      <h3 id="progressTitle">Let's begin 🌷</h3>
+      <p id="progressSub">Tap any move to learn it. Tick it off when you've tried it.</p>
+      <button class="reset" onclick="resetProgress()">reset my ticks</button>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Hey lovely 💕</b> &nbsp;This grows with you. Start in <b>Phase 1</b> and stay there until the moves feel easy and kind of boring — could be 6 weeks, could be 12, no rush. Each session: warm up, flow through the moves, breathe. If a day feels like too much, do half. Showing up beats being perfect. <b>You've got this.</b>
+  </div>
+
+  <!-- PHASE NAV -->
+  <div class="phase-nav" id="phaseNav"></div>
+
+  <!-- PHASE PANELS injected here -->
+  <div id="phaseContainer"></div>
+
+  <!-- weekly rhythm -->
+  <div class="rhythm">
+    <h3>A gentle weekly rhythm 🌙</h3>
+    <div class="week-row">
+      <div class="day"><div class="d-name">Mon</div><div class="d-dot d-work">🌸</div></div>
+      <div class="day"><div class="d-name">Tue</div><div class="d-dot d-rest">🌿</div></div>
+      <div class="day"><div class="d-name">Wed</div><div class="d-dot d-work">🌸</div></div>
+      <div class="day"><div class="d-name">Thu</div><div class="d-dot d-rest">🌿</div></div>
+      <div class="day"><div class="d-name">Fri</div><div class="d-dot d-rest">🌿</div></div>
+      <div class="day"><div class="d-name">Sat</div><div class="d-dot d-work">🌸</div></div>
+      <div class="day"><div class="d-name">Sun</div><div class="d-dot d-rest">🌿</div></div>
+    </div>
+    <p style="text-align:center;font-size:12px;color:var(--ink-soft);font-weight:600;margin-top:14px">
+      🌸 = a 20-min session &nbsp;·&nbsp; 🌿 = rest, walk, or stretch. Move the days around to fit your week — consistency matters more than which day.
+    </p>
+  </div>
+
+  <footer>
+    <div class="f-flower">🌷</div>
+    <p class="quote">"Strong looks beautiful on you."</p>
+    <p>Move gently, breathe deeply, and let the body learn. Pause anything that pinches or hurts — Pilates should feel like effort, never pain. 💗</p>
+  </footer>
+</div>
+
+<!-- TIMER OVERLAY -->
+<div class="timer-overlay" id="timerOverlay">
+  <div class="timer-card">
+    <button class="timer-close" onclick="closeTimer()">×</button>
+    <div class="timer-stage" id="tStage">Move 1 of 6</div>
+    <div class="timer-ex-name" id="tName">Ready?</div>
+    <div class="timer-illus" id="tIllus"></div>
+    <div class="timer-setup" id="tSetup"></div>
+    <div class="timer-count" id="tCount">0:30</div>
+    <div class="timer-cue" id="tCue"></div>
+    <div class="timer-controls">
+      <button class="tc-btn tc-ghost" onclick="prevStep()">‹ back</button>
+      <button class="tc-btn tc-primary" id="tPlay" onclick="togglePlay()">Start ▶</button>
+      <button class="tc-btn tc-ghost" onclick="nextStep()">skip ›</button>
+    </div>
+    <div class="timer-progress" id="tDots"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ SVG ILLUSTRATIONS ============
+   Custom inline figures — a soft pink figure on the board for each move. */
+const P="#e8a0aa", D="#c9697a", PL="#8a4a5e", B="#f6d4d8", BD="#5a3a42", SG="#b7c4a8";
+
+function board(){ // the folding board base
+  return `<rect x="20" y="118" width="220" height="20" rx="6" fill="${B}"/>
+          <rect x="20" y="118" width="220" height="20" rx="6" fill="none" stroke="${P}" stroke-width="2"/>
+          <line x1="130" y1="118" x2="130" y2="138" stroke="${P}" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+}
+function head(cx,cy,r=11){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${PL}"/>`}
+
+const BOARD_DIAGRAM = `<svg viewBox="0 0 280 160">
+  <!-- glide / top section -->
+  <rect x="60" y="30" width="160" height="60" rx="10" fill="${B}" stroke="${P}" stroke-width="2"/>
+  <line x1="60" y1="60" x2="220" y2="60" stroke="${P}" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <!-- side rails -->
+  <rect x="56" y="30" width="6" height="60" rx="3" fill="${D}"/>
+  <rect x="218" y="30" width="6" height="60" rx="3" fill="${D}"/>
+  <!-- footbar -->
+  <rect x="60" y="96" width="160" height="14" rx="7" fill="${D}"/>
+  <!-- bands -->
+  <path d="M75 110 Q 70 130 55 135" stroke="${SG}" stroke-width="3" fill="none"/>
+  <path d="M205 110 Q 210 130 225 135" stroke="${SG}" stroke-width="3" fill="none"/>
+  <circle cx="53" cy="136" r="5" fill="${SG}"/><circle cx="227" cy="136" r="5" fill="${SG}"/>
+  <!-- labels -->
+  <text x="140" y="22" font-family="Nunito" font-size="11" font-weight="800" fill="${PL}" text-anchor="middle">the glide ↑ slides</text>
+  <text x="140" y="106" font-family="Nunito" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">FOOTBAR</text>
+  <text x="40" y="64" font-family="Nunito" font-size="9" font-weight="800" fill="${D}" text-anchor="middle">rail</text>
+  <text x="240" y="64" font-family="Nunito" font-size="9" font-weight="800" fill="${D}" text-anchor="middle">rail</text>
+  <text x="140" y="152" font-family="Nunito" font-size="10" font-weight="800" fill="${SG}" text-anchor="middle">↑ bands &amp; handles</text>
+</svg>`;
+
+const ILLUS = {
+  bridge: `<svg viewBox="0 0 260 160">${board()}
+    ${head(72,96,10)}
+    <path d="M72 96 Q 110 70 150 100 L 175 118" stroke="${D}" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M150 100 L 150 118" stroke="${D}" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M80 100 L 110 113" stroke="${P}" stroke-width="9" fill="none" stroke-linecap="round"/>
+    </svg>`,
+
+  hundred: `<svg viewBox="0 0 260 160">${board()}
+    ${head(95,108,10)}
+    <path d="M95 108 L 165 112" stroke="${D}" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M165 112 L 200 86" stroke="${D}" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <path d="M120 110 L 150 92" stroke="${P}" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M120 110 L 152 100" stroke="${P}" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <line x1="150" y1="90" x2="150" y2="78" stroke="${SG}" stroke-width="4" stroke-linecap="round"/>
+    <line x1="158" y1="92" x2="160" y2="80" stroke="${SG}" stroke-width="4" stroke-linecap="round"/>
+    </svg>`,
+
+  legpress: `<svg viewBox="0 0 260 160">${board()}
+    ${head(70,100,10)}
+    <path d="M70 100 L 130 104" stroke="${D}" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M130 104 L 165 86 L 200 102" stroke="${D}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="198" y="92" width="16" height="22" rx="4" fill="${SG}"/>
+    <path d="M85 104 L 120 96" stroke="${P}" stroke-width="8" fill="none" stroke-linecap="round"/>
+    </svg>`,
+
+  rowing: `<svg viewBox="0 0 260 160">${board()}
+    ${head(90,80,10)}
+    <path d="M90 80 L 96 112" stroke="${D}" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M96 112 L 150 116" stroke="${D}" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M90 84 L 140 78" stroke="${P}" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <line x1="140" y1="78" x2="185" y2="70" stroke="${BD}" stroke-width="3" stroke-dasharray="4 3"/>
+    <circle cx="188" cy="70" r="5" fill="${PL}"/>
+    </svg>`,
+
+  pushup: `<svg viewBox="0 0 260 160">${board()}
+    ${head(78,84,10)}
+    <path d="M78 84 L 160 96" stroke="${D}" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M160 96 L 168 118" stroke="${D}" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M92 88 L 96 118" stroke="${P}" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M150 96 L 152 118" stroke="${P}" stroke-width="8" fill="none" stroke-linecap="round"/>
+    </svg>`,
+
+  kneeling: `<svg viewBox="0 0 260 160">${board()}
+    ${head(120,66,10)}
+    <path d="M120 66 L 124 108" stroke="${D}" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M124 108 L 160 116" stroke="${D}" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M120 74 L 156 60" stroke="${P}" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <line x1="156" y1="60" x2="195" y2="52" stroke="${BD}" stroke-width="3" stroke-dasharray="4 3"/>
+    <circle cx="198" cy="51" r="5" fill="${PL}"/>
+    </svg>`,
+
+  plank: `<svg viewBox="0 0 260 160">${board()}
+    ${head(70,92,10)}
+    <path d="M70 92 L 165 96" stroke="${D}" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M165 96 L 172 118" stroke="${D}" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M82 96 L 84 114" stroke="${P}" stroke-width="8" fill="none" stroke-linecap="round"/>
+    </svg>`,
+
+  saw: `<svg viewBox="0 0 260 160">${board()}
+    ${head(90,72,10)}
+    <path d="M90 72 L 96 108" stroke="${D}" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M96 108 L 150 112 L 195 112" stroke="${D}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M90 78 L 60 96" stroke="${P}" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M90 78 L 130 70" stroke="${P}" stroke-width="8" fill="none" stroke-linecap="round"/>
+    </svg>`,
+
+  legcircle: `<svg viewBox="0 0 260 160">${board()}
+    ${head(74,108,10)}
+    <path d="M74 108 L 140 110" stroke="${D}" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M140 110 L 178 72" stroke="${D}" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <circle cx="182" cy="66" r="14" fill="none" stroke="${SG}" stroke-width="3" stroke-dasharray="4 4"/>
+    <path d="M88 110 L 120 100" stroke="${P}" stroke-width="8" fill="none" stroke-linecap="round"/>
+    </svg>`,
+
+  mermaid: `<svg viewBox="0 0 260 160">${board()}
+    ${head(100,66,10)}
+    <path d="M100 66 Q 108 90 96 110" stroke="${D}" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M96 110 L 150 114 L 175 100" stroke="${D}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M100 72 Q 130 50 160 60" stroke="${P}" stroke-width="8" fill="none" stroke-linecap="round"/>
+    </svg>`,
+
+  teaser: `<svg viewBox="0 0 260 160">${board()}
+    ${head(82,82,10)}
+    <path d="M82 82 L 120 108" stroke="${D}" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M120 108 L 188 78" stroke="${D}" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M88 86 L 150 70" stroke="${P}" stroke-width="8" fill="none" stroke-linecap="round"/>
+    </svg>`,
+
+  pike: `<svg viewBox="0 0 260 160">${board()}
+    ${head(70,76,10)}
+    <path d="M70 76 L 120 70 Q 135 84 130 110" stroke="${D}" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M130 110 L 175 116" stroke="${D}" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <path d="M82 78 L 88 110" stroke="${P}" stroke-width="8" fill="none" stroke-linecap="round"/>
+    </svg>`,
+
+  warmup: `<svg viewBox="0 0 260 160">
+    ${head(130,52,12)}
+    <path d="M130 52 L 130 100" stroke="${D}" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <path d="M130 64 Q 100 50 92 70" stroke="${P}" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M130 64 Q 160 50 168 70" stroke="${P}" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M130 100 L 110 140" stroke="${D}" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M130 100 L 150 140" stroke="${D}" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <circle cx="92" cy="70" r="5" fill="${PL}"/><circle cx="168" cy="70" r="5" fill="${PL}"/>
+    </svg>`,
+
+  stretch: `<svg viewBox="0 0 260 160">${board()}
+    ${head(150,70,10)}
+    <path d="M150 70 Q 130 92 120 110" stroke="${D}" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M120 110 L 70 114" stroke="${D}" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <path d="M150 76 Q 120 70 95 110" stroke="${P}" stroke-width="8" fill="none" stroke-linecap="round"/>
+    </svg>`
+};
+
+/* ============ PROGRAM DATA ============ */
+const PHASES = [
+  {
+    id:0, months:"Months 1–3", name:"Foundations", emoji:"🌱", tag:"Wake up the body",
+    intro:"We're learning the board, finding your breath, and building a base. Slow and controlled wins. Light or no resistance bands.",
+    rounds:"1 round · 8–10 reps each", level:"Beginner", focus:"Breath + control",
+    moves:[
+      {key:"warmup", name:"Breath & Roll-Down Warm-Up", meta:"2 min · standing",
+        setup:"No board yet — just stand on the floor beside it. Bands clipped out of the way.",
+        steps:["Stand tall beside your board, feet hip-width, arms relaxed.","Inhale through the nose, feel the ribs widen.","Exhale and slowly roll down through the spine, chin to chest, reaching toward the floor.","Roll back up one vertebra at a time. Repeat 5 slow times."],
+        cue:"Let your head be the last thing up. This sets the tone for the whole session."},
+      {key:"bridge", name:"Footbar Bridge", meta:"8–10 reps · glutes",
+        setup:"Lie back ON the board, head at the top end. Place both feet flat on the footbar (the padded bar at the bottom). Knees bent, arms by your sides.",
+        steps:["With feet flat on the footbar and knees bent, settle your back onto the board.","Arms rest by your sides, palms down.","Exhale, press through your heels into the footbar and lift your hips into a bridge.","Inhale at the top, exhale and lower slowly. Imagine peeling the spine down."],
+        cue:"Squeeze your bum at the top — don't arch the lower back. Ribs stay soft."},
+      {key:"legpress", name:"Double Leg Press", meta:"10 reps · legs",
+        setup:"Lie back on the board, feet on the footbar, knees bent in toward your chest. Clip the lightest band (or none) so the board glides freely.",
+        steps:["Lying back, place both feet on the footbar, knees bent toward chest.","Light resistance or none to start.","Exhale and slide the board away by straightening your legs — stop just before locking the knees.","Inhale and bend the knees to let the board glide back in. You control the speed."],
+        cue:"Keep the movement smooth and quiet. Quiet board = good control."},
+      {key:"hundred", name:"Modified Hundred", meta:"5 breaths · core",
+        setup:"Lie back on the board, head at the top. Either rest feet on the footbar OR float knees over hips (tabletop). Arms long by your sides on the board.",
+        steps:["Lie on your back, knees bent at tabletop or feet on the footbar.","Float your head and shoulders slightly off (or keep head down to start).","Reach arms long by your hips and pulse them up and down.","Breathe in for 5 pulses, out for 5 pulses. Aim for 5 sets (50)."],
+        cue:"If your neck gets tired, rest your head down. Belly pulls gently inward."},
+      {key:"rowing", name:"Seated Band Row", meta:"10 reps · back + arms",
+        setup:"Sit upright on the board facing the footbar end. Grab one handle in each hand (the bands run from the bottom of the board). Legs extended along the board or crossed.",
+        steps:["Sit tall on the board, a handle in each hand, arms reaching forward at shoulder height.","Bands should have light tension when arms are straight.","Exhale, draw both elbows back past your ribs, squeezing the shoulder blades together.","Inhale, release the arms forward slowly. Sit tall the whole time."],
+        cue:"Imagine squeezing a tangerine between your shoulder blades. Chest stays open."},
+      {key:"stretch", name:"Gentle Mermaid Stretch", meta:"4 each side · cooldown",
+        setup:"Sit on the board (bands unclipped and set aside), legs folded to one side. Or sit on the mat beside the board if comfier.",
+        steps:["Sit tall on the board, legs folded to one side.","Reach one arm up and over toward the opposite side.","Feel the long stretch down your side body. Breathe.","Hold 2 breaths, switch sides. Repeat twice each side."],
+        cue:"A lovely way to finish. Soften your face and let the breath be slow."}
+    ]
+  },
+  {
+    id:1, months:"Months 4–6", name:"Building", emoji:"🌷", tag:"Find your strength",
+    intro:"Your base is set — now we add reps, a little resistance, and a few new shapes. You'll start to feel muscles you'd forgotten about.",
+    rounds:"2 rounds · 10–12 reps each", level:"Beginner+", focus:"Strength + tone",
+    moves:[
+      {key:"warmup", name:"Dynamic Warm-Up Flow", meta:"3 min · full body",
+        setup:"On the floor beside the board, no equipment needed yet.",
+        steps:["Roll-downs x3 (from Phase 1).","Add gentle standing side bends, 4 each way.","Add 6 slow arm circles forward and back.","Finish with 5 deep breaths, arms reaching overhead on the inhale."],
+        cue:"Warmer muscles = safer, better movement. Don't skip this."},
+      {key:"bridge", name:"Single-Leg Bridge", meta:"8 each leg · glutes",
+        setup:"Same as your footbar bridge: lie back on the board, both feet on the footbar to start, knees bent, arms by your sides.",
+        steps:["Set up in your bridge with both feet on the footbar.","Lift your hips, then extend one leg straight out off the bar.","Lower and lift the hips with just one foot pressing the footbar. Keep hips level.","Do 8, switch legs. This is much harder than it looks!"],
+        cue:"Hips stay square — imagine balancing a teacup on each hip bone."},
+      {key:"legpress", name:"Single Leg Press", meta:"10 each · legs",
+        setup:"Lie back on the board, ONE foot on the footbar, the other knee hugged in or leg extended. Light–medium band clipped on.",
+        steps:["Lie back, one foot on the footbar, the other knee hugged in.","Add light–medium resistance.","Press the working leg out to slide the board away, then bend it to glide back in.","10 reps, then switch. Keep the hips even."],
+        cue:"Drive through the whole foot, not just the toes. Knee tracks over the middle toe."},
+      {key:"rowing", name:"Single-Arm Row", meta:"10 each · back",
+        setup:"Seated on the board facing the footbar, one handle in your working hand, other hand resting on your hip or the board.",
+        steps:["Sit tall, hold one handle, reaching that arm forward.","Band has light tension at full reach.","Draw the elbow back past your ribs, rotating slightly through the torso.","10 reps each side. Feel the back, not just the arm."],
+        cue:"A small twist through the waist engages the obliques too. Bonus toning."},
+      {key:"kneeling", name:"Kneeling Band Pull", meta:"12 reps · arms + core",
+        setup:"Kneel tall ON the board facing the footbar end (fold a towel under your knees for comfort). Hold both handles up in front of you or overhead.",
+        steps:["Kneel tall on the board, handles held overhead or in front.","Bands run down to the base of the board with light tension.","Pull the bands down and out toward your hips, opening the chest, squeezing the back.","Resist on the way back up. Keep your core switched on so you don't wobble."],
+        cue:"Belly button gently to spine keeps you steady. Tall, proud posture."},
+      {key:"saw", name:"Seated Saw", meta:"6 each side · waist",
+        setup:"Sit tall on the board (bands set aside), legs opened wide along or off the sides of the board, arms out in a 'T'.",
+        steps:["Sit tall, legs wide, arms reaching out to the sides like a 'T'.","Inhale, twist toward one leg.","Exhale, reach the opposite hand toward the outside of that foot, 'sawing' past your little toe.","Roll back up, switch sides. 6 each way."],
+        cue:"Twist from the waist, sit bones stay grounded. Great for the obliques."},
+      {key:"stretch", name:"Mermaid + Spine Twist", meta:"cooldown",
+        setup:"Seated on the board, bands unclipped. Move to the mat if you'd rather.",
+        steps:["Mermaid stretch, 3 breaths each side (from Phase 1).","Then sit tall, arms in a T, and gently twist side to side 4 times.","Finish with a forward fold over the legs, letting the head hang.","Breathe slowly. You've earned it."],
+        cue:"Cooling down lets the body absorb the work. Don't rush off."}
+    ]
+  },
+  {
+    id:2, months:"Months 7–9", name:"Flowing", emoji:"🌺", tag:"Move with grace",
+    intro:"Now it gets fun. We link moves into a flow, add planks and balance work, and increase resistance. You're officially intermediate.",
+    rounds:"2–3 rounds · 12–15 reps", level:"Intermediate", focus:"Flow + balance",
+    moves:[
+      {key:"warmup", name:"Flowing Warm-Up", meta:"3 min",
+        setup:"Start on the floor, then come onto hands and knees on the board for the cat-cows.",
+        steps:["Roll-downs + side bends + arm circles (your usual).","Add 5 slow cat-cow stretches on hands and knees on the board.","Add gentle hip circles, 5 each way.","Big inhale, long exhale x3 to centre yourself."],
+        cue:"Notice how much more freely you move now compared to month one. 🌸"},
+      {key:"plank", name:"Board Plank Hold", meta:"3 × 20 sec · core",
+        setup:"Place both hands (or forearms) flat on the board, walk your feet back onto the floor so your body forms a straight incline line. Hands grip the side rails of the board for stability.",
+        steps:["Hands or forearms on the board, feet on the floor behind, body in one long line.","Hips neither sagging down nor piking up.","Hold steady, breathing normally, for 20 seconds.","Rest, repeat 3 times. Build up the seconds over the weeks."],
+        cue:"Pull your belly up away from the floor. Strong line head to heels."},
+      {key:"pushup", name:"Incline Board Push-Up", meta:"10 reps · arms + chest",
+        setup:"Hands on the board slightly wider than shoulders, feet walked back on the floor (the incline makes it beginner-friendly). Lock the board if yours has a brake; otherwise keep weight even so it doesn't slide.",
+        steps:["Hands on the board, slightly wider than shoulders, feet back on the floor.","Lower the chest toward the board with elbows angling back.","Press back up, keeping the body in a plank line.","10 controlled reps. Drop to knees if needed — still counts!"],
+        cue:"Elbows point back, not flared out wide. Protects the shoulders."},
+      {key:"legcircle", name:"Leg Circles", meta:"6 each way · hips + core",
+        setup:"Lie back on the board, one foot on the footbar, the other leg extended straight up toward the ceiling. Arms by your sides on the board for stability.",
+        steps:["Lie back, one foot resting on the footbar, the other leg extended toward the ceiling.","Trace slow controlled circles with the lifted leg.","Keep the hips still and the core engaged — only the leg moves.","6 circles one way, 6 the other, then switch legs."],
+        cue:"Smaller circles with control beat big wobbly ones. Hips glued down."},
+      {key:"legpress", name:"Tempo Leg Press", meta:"12 reps · legs",
+        setup:"Double leg press position: lie back, both feet on the footbar, knees bent in. Medium band clipped on.",
+        steps:["Both feet on the footbar, knees bent in, medium resistance.","Press out to slide the board away over a slow count of 3.","Bend the knees to glide back in over a slow count of 3.","12 reps. The slow tempo is where the strength is built."],
+        cue:"Time under tension. Slower really is harder — embrace the burn."},
+      {key:"rowing", name:"Row-to-Twist Flow", meta:"10 each · back + waist",
+        setup:"Seated row position: upright on the board facing the footbar, a handle in each hand, light–medium tension.",
+        steps:["Sit tall in your row position, a handle in each hand.","Row both elbows back...","...then add a twist toward one side as you pull.","Alternate twisting left and right with each row. 10 total each side."],
+        cue:"This links strength and rotation — very 'real life' useful movement."},
+      {key:"mermaid", name:"Side-Lying Mermaid Reach", meta:"6 each · waist",
+        setup:"Sit on one hip on the board, legs folded to one side (bands set aside). Bottom hand on the board for support.",
+        steps:["Sit on one hip on the board, legs folded.","Reach the bottom hand down to the board, top arm sweeps overhead.","Lift up and over, lengthening the waist, then return.","6 reps, switch sides. Graceful and strong."],
+        cue:"Imagine being lifted by a string from your top fingertips."},
+      {key:"stretch", name:"Full Cooldown Sequence", meta:"cooldown",
+        setup:"On the board or mat, bands unclipped. Whatever feels best for your body today.",
+        steps:["Forward fold over the legs, 3 breaths.","Mermaid each side, 3 breaths.","Gentle spine twists, 4 total.","Lie back, hug knees to chest, and breathe for 5 long breaths."],
+        cue:"Honour the work. This calm moment is part of the practice too. 🌙"}
+    ]
+  },
+  {
+    id:3, months:"Months 10–12", name:"Blooming", emoji:"🌹", tag:"Strong & confident",
+    intro:"This is you, transformed. Full flows, the famous Teaser, pike work and balance challenges. You're capable, strong, and it shows.",
+    rounds:"3 rounds · 15 reps · higher resistance", level:"Intermediate+", focus:"Power + poise",
+    moves:[
+      {key:"warmup", name:"Athlete's Warm-Up", meta:"4 min",
+        setup:"Floor beside the board, then onto the board for cat-cows. No bands yet.",
+        steps:["Your full dynamic warm-up flow.","Add 8 bodyweight squats beside the board.","Add cat-cow, hip circles, and 6 slow leg swings each side.","Centre with 3 deep breaths. You're ready for anything."],
+        cue:"You know your body so well now. Listen to what it needs today."},
+      {key:"teaser", name:"The Teaser", meta:"6–8 reps · full core",
+        setup:"Lie back along the board, head at the top end, arms stretched overhead, legs extended long down the board. Bands set aside.",
+        steps:["Lie back on the board, arms overhead, legs extended.","Exhale and roll up, reaching arms toward your toes, balancing on your sit bones in a V.","Hold a breath at the top, finding balance.","Roll back down slowly with control. The signature Pilates move!"],
+        cue:"The dream move. Even a half-teaser is a triumph — go to where you can control."},
+      {key:"pike", name:"Board Pike", meta:"10 reps · core + shoulders",
+        setup:"Hands on the floor, both feet up on the footbar/foot platform so you're in a plank with feet elevated on the board. (Advanced — make sure the board is stable first.)",
+        steps:["Hands on the floor, feet up on the footbar, body in a plank.","Keeping legs straight, draw the hips up toward the ceiling into a pike.","Lower back to plank with control.","10 reps. Serious core and shoulder strength here."],
+        cue:"Hips lift high, legs stay long. Strong shoulders hold the line."},
+      {key:"pushup", name:"Full Push-Up Flow", meta:"12 reps · upper body",
+        setup:"Hands on the board, feet back on the floor (your incline push-up position). Weight even so the board stays put.",
+        steps:["Incline push-up on the board, hands wider than shoulders.","Lower with control, press up powerfully.","Add a shoulder tap at the top of each rep if you're feeling strong.","12 reps. Look how far you've come from month one."],
+        cue:"Power on the press-up, control on the way down. You're strong now."},
+      {key:"legpress", name:"Single-Leg Power Press", meta:"15 each · legs",
+        setup:"Single leg press position: lie back, one foot on the footbar, other knee hugged in. Heavier band clipped on.",
+        steps:["One foot on the footbar, other knee hugged in, higher resistance.","Press out powerfully to slide the board away, then lower with a slow controlled count.","Keep hips level and core braced throughout.","15 each leg. Your legs are capable of so much."],
+        cue:"Explode out, resist back in. Strong, sculpted, powerful legs."},
+      {key:"saw", name:"Advanced Saw Flow", meta:"8 each · waist",
+        setup:"Seated on the board, legs wide, arms in a 'T' (bands set aside).",
+        steps:["Seated saw with a deeper reach and full rotation.","Add a small pulse at the bottom of each reach.","Roll up tall between sides.","8 each way. Waist work that really shows."],
+        cue:"Deep twist, long spine. Wring out gently like a towel."},
+      {key:"plank", name:"Plank with Leg Lift", meta:"3 × 8 · full body",
+        setup:"Your board plank position — hands or forearms on the board, feet on the floor, gripping the rails.",
+        steps:["Strong board plank position.","Lift one leg a few inches off the floor, hold a beat, lower.","Alternate legs, keeping hips completely still.","8 lifts each leg, 3 rounds. The full-body finisher."],
+        cue:"Hips don't twist — only the leg moves. Total-body control."},
+      {key:"stretch", name:"Celebration Cooldown", meta:"cooldown",
+        setup:"On the board or mat, bands unclipped. Take up as much space as you like.",
+        steps:["Full forward fold, mermaid both sides, spine twists.","Hug knees to chest, then a gentle spinal rock.","Lie flat, arms wide, eyes closed for 6 slow breaths.","Notice your strong, capable body. Thank it. 💗"],
+        cue:"You committed to yourself for a whole year. That's the real achievement. 🌹"}
+    ]
+  }
+];
+
+/* ============ STATE (persists in memory for the session) ============ */
+let state = {};
+try { state = JSON.parse(sessionStorage.getItem('bloom')||'{}'); } catch(e){ state={}; }
+function save(){ try{ sessionStorage.setItem('bloom', JSON.stringify(state)); }catch(e){} }
+
+let activePhase = 0;
+
+/* ============ BUILD UI ============ */
+const nav = document.getElementById('phaseNav');
+const container = document.getElementById('phaseContainer');
+
+PHASES.forEach((ph,i)=>{
+  // tab
+  const tab=document.createElement('div');
+  tab.className='phase-tab'+(i===0?' active':'');
+  tab.innerHTML=`<div class="pt-months">${ph.months}</div><div class="pt-name">${ph.emoji} ${ph.name}</div>`;
+  tab.onclick=()=>switchPhase(i);
+  nav.appendChild(tab);
+
+  // panel
+  const panel=document.createElement('div');
+  panel.className='phase-panel'+(i===0?' active':'');
+  panel.id='panel-'+i;
+
+  let movesHTML='';
+  ph.moves.forEach((m,mi)=>{
+    const id=`${i}-${mi}`;
+    const done = state[id] ? 'done':'';
+    let stepsHTML=''; m.steps.forEach(s=>stepsHTML+=`<li>${s}</li>`);
+    movesHTML+=`
+    <div class="ex ${done}" id="ex-${id}">
+      <div class="ex-head" onclick="toggleEx('${id}')">
+        <div class="ex-check" onclick="event.stopPropagation();toggleDone('${id}')">✓</div>
+        <div class="ex-thumb">${ILLUS[m.key]}</div>
+        <div class="ex-title">
+          <div class="et-name">${m.name}</div>
+          <div class="et-meta">${m.meta}</div>
+        </div>
+        <div class="ex-arrow">▼</div>
+      </div>
+      <div class="ex-body">
+        <div class="ex-inner">
+          <div class="ex-illus">${ILLUS[m.key]}</div>
+          <div class="ex-setup"><span class="es-icon">🛠</span><div><b>Set up the board</b><br>${m.setup}</div></div>
+          <div class="ex-section-label">How to do it</div>
+          <ol class="ex-steps">${stepsHTML}</ol>
+          <div class="ex-cue"><span>💡</span><span>${m.cue}</span></div>
+        </div>
+      </div>
+    </div>`;
+  });
+
+  panel.innerHTML=`
+    <div class="phase-head">
+      <div class="ph-emoji">${ph.emoji}</div>
+      <h2>${ph.name}</h2>
+      <div class="ph-tag">${ph.tag}</div>
+      <p>${ph.intro}</p>
+    </div>
+    <div class="meta-strip">
+      <div class="meta"><b>${ph.level}</b><span>Level</span></div>
+      <div class="meta"><b>20</b><span>Minutes</span></div>
+      <div class="meta"><b>${ph.focus}</b><span>Focus</span></div>
+    </div>
+    <div class="flow-banner">
+      <h3>Guided 20-min flow ▸</h3>
+      <p>${ph.rounds} · I'll talk you through every move with a timer</p>
+      <button class="flow-btn" onclick="startFlow(${i})">🌸 Start guided session</button>
+    </div>
+    ${movesHTML}`;
+  container.appendChild(panel);
+});
+
+function switchPhase(i){
+  activePhase=i;
+  document.querySelectorAll('.phase-tab').forEach((t,ti)=>t.classList.toggle('active',ti===i));
+  document.querySelectorAll('.phase-panel').forEach((p,pi)=>p.classList.toggle('active',pi===i));
+  updateProgress();
+  window.scrollTo({top:document.querySelector('.phase-nav').offsetTop-10,behavior:'smooth'});
+}
+
+function toggleEx(id){
+  document.getElementById('ex-'+id).classList.toggle('open');
+}
+function toggleDone(id){
+  state[id]=!state[id];
+  document.getElementById('ex-'+id).classList.toggle('done',state[id]);
+  save(); updateProgress();
+  if(state[id]) toast(randomPraise());
+}
+
+function updateProgress(){
+  const ph=PHASES[activePhase];
+  let done=0; ph.moves.forEach((m,mi)=>{ if(state[`${activePhase}-${mi}`]) done++; });
+  const total=ph.moves.length;
+  const pct=Math.round(done/total*100);
+  const ring=document.getElementById('ring');
+  const circ=251.2;
+  ring.style.strokeDashoffset = circ - (circ*pct/100);
+  document.getElementById('ringPct').textContent=pct+'%';
+  const titles={0:"Let's begin 🌷",100:"Phase complete! 🌟"};
+  if(pct===100){
+    document.getElementById('progressTitle').textContent="You did it! 🌟";
+    document.getElementById('progressSub').textContent="Every move ticked off. When it feels easy, move to the next phase.";
+  } else if(pct===0){
+    document.getElementById('progressTitle').textContent="Let's begin 🌷";
+    document.getElementById('progressSub').textContent="Tap any move to learn it. Tick it off when you've tried it.";
+  } else {
+    document.getElementById('progressTitle').textContent=`${done} of ${total} moves 🌸`;
+    document.getElementById('progressSub').textContent="Beautiful progress. Keep flowing through them.";
+  }
+}
+
+function resetProgress(){
+  const ph=PHASES[activePhase];
+  ph.moves.forEach((m,mi)=>{ delete state[`${activePhase}-${mi}`]; document.getElementById(`ex-${activePhase}-${mi}`).classList.remove('done'); });
+  save(); updateProgress(); toast("Fresh start 🌱");
+}
+
+/* praise toasts */
+const PRAISE=["Beautiful 🌸","Look at you go 💪","Yes! 🌟","Strong work 🌷","Proud of you 💗","That's the way 🌺","Glowing ✨"];
+function randomPraise(){return PRAISE[Math.floor(Math.random()*PRAISE.length)]}
+let toastTimer;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),1800);
+}
+
+/* ============ GUIDED TIMER FLOW ============ */
+let flow=null; // {moves, idx, phase}
+let timerInt=null, remaining=0, playing=false, isRest=false;
+
+function startFlow(phaseIdx){
+  const ph=PHASES[phaseIdx];
+  // build a sequence: each move = 40s work, 15s rest between (warmup/stretch a bit longer, no rest after last)
+  const seq=[];
+  seq.push({type:'intro'}); // board orientation first
+  ph.moves.forEach((m,mi)=>{
+    let dur=40;
+    if(m.key==='warmup') dur=120;
+    else if(m.key==='stretch') dur=60;
+    else if(m.key==='plank') dur=30;
+    seq.push({type:'work', move:m, dur, idx:mi});
+    if(mi<ph.moves.length-1) seq.push({type:'rest', dur:15, next:ph.moves[mi+1]});
+  });
+  flow={seq, idx:0, phase:phaseIdx};
+  buildDots();
+  loadStep();
+  document.getElementById('timerOverlay').classList.add('show');
+}
+
+function buildDots(){
+  const dots=document.getElementById('tDots');
+  dots.innerHTML='';
+  flow.seq.forEach((s,si)=>{
+    if(s.type==='work'){
+      const d=document.createElement('div');
+      d.className='tp-dot'; d.id='dot-'+si;
+      dots.appendChild(d);
+    }
+  });
+}
+
+function loadStep(){
+  pauseTimer();
+  const s=flow.seq[flow.idx];
+  const playBtn=document.getElementById('tPlay');
+
+  // ---- board orientation intro (no timer) ----
+  if(s.type==='intro'){
+    isRest=false; remaining=0;
+    document.querySelectorAll('.tp-dot').forEach(d=>d.classList.remove('active'));
+    document.getElementById('tStage').textContent='Before we start';
+    document.getElementById('tName').textContent='Meet your board 🌸';
+    document.getElementById('tIllus').innerHTML=BOARD_DIAGRAM;
+    document.getElementById('tSetup').style.display='block';
+    document.getElementById('tSetup').innerHTML=
+      '<b>Footbar</b> — padded bar at the bottom you press your feet against.<br>'+
+      '<b>Side rails</b> — the long edges; grip these in planks.<br>'+
+      '<b>Bands &amp; handles</b> — clip on at the bottom; for rows &amp; pulls.<br>'+
+      '<b>The glide</b> — the top section slides; move it slow &amp; quiet.';
+    document.getElementById('tCount').textContent='';
+    document.getElementById('tCount').classList.remove('rest');
+    document.getElementById('tCue').textContent='Lay your mat where you can lie down fully. Ready? Let\u2019s flow.';
+    playBtn.textContent="I'm ready ▶";
+    return;
+  }
+
+  isRest = s.type==='rest';
+  remaining=s.dur;
+  // dots
+  document.querySelectorAll('.tp-dot').forEach(d=>d.classList.remove('active'));
+  flow.seq.forEach((st,si)=>{
+    if(st.type==='work'){
+      const dot=document.getElementById('dot-'+si);
+      if(si<flow.idx) dot.classList.add('done');
+      else dot.classList.remove('done');
+      if(si===flow.idx) dot.classList.add('active');
+    }
+  });
+
+  if(isRest){
+    document.getElementById('tStage').textContent='Rest';
+    document.getElementById('tName').textContent='Breathe 🌿';
+    document.getElementById('tIllus').innerHTML='<div style="font-size:54px">🌸</div>';
+    document.getElementById('tSetup').style.display='block';
+    document.getElementById('tSetup').innerHTML='<b>Get ready:</b> '+s.next.setup;
+    document.getElementById('tCue').textContent='Next up: '+s.next.name+'. Shake it out, sip some water.';
+    document.getElementById('tCount').classList.add('rest');
+  } else {
+    const workCount=flow.seq.filter((x,xi)=>x.type==='work'&&xi<=flow.idx).length;
+    const totalWork=flow.seq.filter(x=>x.type==='work').length;
+    document.getElementById('tStage').textContent=`Move ${workCount} of ${totalWork}`;
+    document.getElementById('tName').textContent=s.move.name;
+    document.getElementById('tIllus').innerHTML=ILLUS[s.move.key];
+    document.getElementById('tSetup').style.display='block';
+    document.getElementById('tSetup').innerHTML='<span class="ts-icon">🛠</span> '+s.move.setup;
+    document.getElementById('tCue').textContent=s.move.cue;
+    document.getElementById('tCount').classList.remove('rest');
+  }
+  renderCount();
+  playBtn.textContent='Start ▶';
+}
+
+function renderCount(){
+  const m=Math.floor(remaining/60), sec=remaining%60;
+  document.getElementById('tCount').textContent=`${m}:${sec<10?'0':''}${sec}`;
+}
+
+function togglePlay(){
+  // intro step has no timer — pressing the button just advances into move 1
+  if(flow && flow.seq[flow.idx] && flow.seq[flow.idx].type==='intro'){
+    nextStep(true);
+    return;
+  }
+  if(playing) pauseTimer(); else playTimer();
+}
+function playTimer(){
+  playing=true;
+  document.getElementById('tPlay').textContent='Pause ❚❚';
+  timerInt=setInterval(()=>{
+    remaining--;
+    renderCount();
+    if(remaining<=0){
+      clearInterval(timerInt);
+      playing=false;
+      nextStep(true);
+    }
+  },1000);
+}
+function pauseTimer(){
+  playing=false;
+  clearInterval(timerInt);
+  document.getElementById('tPlay').textContent='Start ▶';
+}
+function nextStep(auto){
+  if(flow.idx < flow.seq.length-1){
+    flow.idx++;
+    loadStep();
+    if(auto) playTimer();
+  } else {
+    // finished — mark all moves done
+    const ph=PHASES[flow.phase];
+    ph.moves.forEach((m,mi)=>{ state[`${flow.phase}-${mi}`]=true; const el=document.getElementById(`ex-${flow.phase}-${mi}`); if(el) el.classList.add('done'); });
+    save();
+    if(flow.phase===activePhase) updateProgress();
+    document.getElementById('tStage').textContent='Complete';
+    document.getElementById('tName').textContent='You did it! 🌟';
+    document.getElementById('tIllus').innerHTML='<div style="font-size:60px">🌷</div>';
+    document.getElementById('tCount').textContent='💗';
+    document.getElementById('tCue').textContent='That\'s a full 20-minute session done. Be proud — you showed up for yourself today.';
+    document.getElementById('tPlay').textContent='Finish ✓';
+    document.getElementById('tPlay').onclick=closeTimer;
+  }
+}
+function prevStep(){
+  if(flow.idx>0){ flow.idx--; loadStep(); }
+}
+function closeTimer(){
+  pauseTimer();
+  document.getElementById('timerOverlay').classList.remove('show');
+  document.getElementById('tPlay').onclick=togglePlay;
+}
+
+updateProgress();
+</script>
+</body>
+</html>
